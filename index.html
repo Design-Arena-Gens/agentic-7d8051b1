@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shhs...</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 8rem;
+            color: #eee;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            letter-spacing: 0.5rem;
+            animation: pulse 3s ease-in-out infinite;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #aaa;
+            margin-top: 20px;
+            opacity: 0;
+            animation: fadeIn 2s ease-in 1s forwards;
+        }
+
+        .secret {
+            position: fixed;
+            color: rgba(255, 255, 255, 0.03);
+            font-size: 1rem;
+            pointer-events: none;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+
+        .ripple {
+            position: fixed;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            animation: ripple-effect 1s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-effect {
+            0% {
+                width: 0;
+                height: 0;
+                opacity: 1;
+            }
+            100% {
+                width: 300px;
+                height: 300px;
+                opacity: 0;
+            }
+        }
+
+        .click-counter {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="mainText">Shhs...</h1>
+        <p class="subtitle">🤫 silence is golden</p>
+    </div>
+
+    <div class="click-counter" id="counter"></div>
+
+    <script>
+        const secrets = [
+            "whisper...",
+            "quiet...",
+            "secret...",
+            "hush...",
+            "silence...",
+            "mystery...",
+            "soft...",
+            "gentle...",
+            "peaceful...",
+            "serene..."
+        ];
+
+        let clickCount = 0;
+
+        // Create floating secrets
+        function createFloatingSecret() {
+            const secret = document.createElement('div');
+            secret.className = 'secret';
+            secret.textContent = secrets[Math.floor(Math.random() * secrets.length)];
+            secret.style.left = Math.random() * 100 + 'vw';
+            secret.style.animationDuration = (15 + Math.random() * 10) + 's';
+            secret.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(secret);
+
+            setTimeout(() => secret.remove(), 25000);
+        }
+
+        // Initialize floating secrets
+        for (let i = 0; i < 15; i++) {
+            setTimeout(() => createFloatingSecret(), i * 1000);
+        }
+
+        setInterval(createFloatingSecret, 3000);
+
+        // Main text interaction
+        const mainText = document.getElementById('mainText');
+        const counter = document.getElementById('counter');
+
+        mainText.addEventListener('click', (e) => {
+            clickCount++;
+            counter.textContent = `clicks: ${clickCount}`;
+
+            // Create ripple effect
+            const ripple = document.createElement('div');
+            ripple.className = 'ripple';
+            ripple.style.left = (e.clientX - 150) + 'px';
+            ripple.style.top = (e.clientY - 150) + 'px';
+            document.body.appendChild(ripple);
+
+            setTimeout(() => ripple.remove(), 1000);
+
+            // Change text temporarily
+            const originalText = mainText.textContent;
+            mainText.textContent = secrets[Math.floor(Math.random() * secrets.length)];
+
+            setTimeout(() => {
+                mainText.textContent = originalText;
+            }, 500);
+        });
+
+        // Background ambient sound simulation (visual)
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.95) {
+                const x = e.clientX;
+                const y = e.clientY;
+
+                const spark = document.createElement('div');
+                spark.style.position = 'fixed';
+                spark.style.left = x + 'px';
+                spark.style.top = y + 'px';
+                spark.style.width = '2px';
+                spark.style.height = '2px';
+                spark.style.background = 'rgba(255, 255, 255, 0.5)';
+                spark.style.borderRadius = '50%';
+                spark.style.pointerEvents = 'none';
+                spark.style.animation = 'fadeIn 0.5s ease-out reverse';
+
+                document.body.appendChild(spark);
+                setTimeout(() => spark.remove(), 500);
+            }
+        });
+    </script>
+</body>
+</html>
